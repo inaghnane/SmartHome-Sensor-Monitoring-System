@@ -1,0 +1,11 @@
+services:
+  smarthome-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smarthome-api
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=dev
+      - ENABLE_SIMULATOR=true
