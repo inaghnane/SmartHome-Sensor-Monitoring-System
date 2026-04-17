@@ -1,8 +1,38 @@
 # Smart Home Sensor Monitoring System
 
+[![CI](https://github.com/inaghnane/SmartHome-Sensor-Monitoring-System/actions/workflows/ci.yml/badge.svg)](https://github.com/inaghnane/SmartHome-Sensor-Monitoring-System/actions/workflows/ci.yml)
+
 Real-time IoT monitoring API designed for smart home scenarios. The project ingests sensor data, processes it asynchronously, detects anomalies, and exposes monitoring and alerting endpoints.
 
 This project was built to demonstrate advanced backend engineering skills with FastAPI, asynchronous concurrency, object-oriented design, and MLOps-ready architecture.
+
+## How To Run In 1 Minute
+
+### Local (Windows PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Then open:
+
+http://127.0.0.1:8000/docs
+
+### Docker
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Check API:
+
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/health" -Method Get | ConvertTo-Json -Depth 5
+```
 
 ## What This Project Does
 
