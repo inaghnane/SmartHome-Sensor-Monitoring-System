@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Home Live Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="layout">
+    <header class="hero">
+      <div>
+        <p class="kicker">SMART HOME SENSOR MONITORING SYSTEM</p>
+        <h1>Live IoT Monitoring Dashboard</h1>
+        <p class="subtitle">Real-time view of sensor processing, anomalies, and alerts powered by your FastAPI backend.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="/docs" target="_blank" rel="noopener">Open API Docs</a>
+        <button id="refreshNow" type="button">Refresh Now</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <h2>Status</h2>
+        <p id="statusBadge" class="status pending">Loading...</p>
+      </article>
+      <article class="kpi-card">
+        <h2>Processed</h2>
+        <p id="processedValue">0</p>
+      </article>
+      <article class="kpi-card">
+        <h2>Anomalies</h2>
+        <p id="anomaliesValue">0</p>
+      </article>
+      <article class="kpi-card">
+        <h2>Queue Size</h2>
+        <p id="queueValue">0</p>
+      </article>
+      <article class="kpi-card">
+        <h2>Workers</h2>
+        <p id="workersValue">0</p>
+      </article>
+      <article class="kpi-card">
+        <h2>Last Refresh</h2>
+        <p id="lastRefresh">-</p>
+      </article>
+    </section>
+
+    <section class="panel-grid">
+      <article class="panel">
+        <h3>Sensor Metrics</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sensor ID</th>
+                <th>Count</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Moving Avg</th>
+              </tr>
+            </thead>
+            <tbody id="sensorTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Latest Alerts</h3>
+        <ul id="alertsList" class="alerts-list"></ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h3>Recent Readings Preview</h3>
+      <div class="reading-grid" id="readingGrid"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

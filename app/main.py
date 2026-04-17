@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.models import SensorReadingIn
@@ -34,6 +37,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+static_dir = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
+
 
 @app.get("/")
 async def root() -> dict[str, str]:
@@ -41,7 +47,13 @@ async def root() -> dict[str, str]:
         "app": settings.app_name,
         "version": settings.app_version,
         "docs": "/docs",
+        "dashboard": "/dashboard",
     }
+
+
+@app.get("/dashboard")
+async def dashboard() -> FileResponse:
+    return FileResponse(static_dir / "index.html")
 
 
 @app.post("/ingest")
